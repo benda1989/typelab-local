@@ -1,0 +1,17 @@
+{
+  "name": "TypeLab Local - 键匠",
+  "short_name": "键匠",
+  "description": "Offline-first adaptive typing practice, arcade game mode, and local multiplayer races.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#ecf4e8",
+  "theme_color": "#ecf4e8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "64x64",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "updatedAt": "2026-05-21T08:46:56.923083Z",
+  "lessons": [
+    {
+      "id": "ten-thousand-whys-first-five",
+      "title": "十万个为什么前五问",
+      "texts": [
+        "why is the sky blue sunlight looks white but it is made of many colors air molecules scatter blue light more than red light so blue reaches our eyes from every direction",
+        "why do stars twinkle starlight travels through layers of moving air above the earth the air bends the light again and again so the star seems to shake and flash",
+        "why does a rainbow appear after rain tiny water drops bend and reflect sunlight each drop separates the light into colors and together they make a bright arc in the sky",
+        "why do we have four seasons earth leans as it travels around the sun when one half leans toward the sun it gets more direct light and warmer days",
+        "why do we hear thunder after lightning light travels much faster than sound so we see the flash first and then hear the sound wave from the heated air"
+      ],
+      "translates": [
+        "为什么天空是蓝色的？阳光看起来是白色的，但它由许多颜色组成。空气分子比红光更容易散射蓝光，所以蓝光会从四面八方进入我们的眼睛。",
+        "为什么星星会闪烁？星光穿过地球上方不断流动的空气层，空气会一次又一次地折弯光线，所以星星看起来像是在抖动和闪光。",
+        "为什么雨后会出现彩虹？细小的水滴会折射并反射阳光，每个水滴把光分成不同颜色，许多水滴一起就在天空中形成明亮的弧线。",
+        "为什么会有四季？地球在绕太阳运行时是倾斜的。当一半地球朝向太阳时，它会得到更直接的阳光和更温暖的白天。",
+        "为什么先看到闪电后听到雷声？光传播得比声音快得多，所以我们先看到闪光，然后才听到被加热空气产生的声波。"
+      ],
+      "source": "curated",
+      "createdAt": "2026-05-21T08:46:56.922974Z"
+    }
+  ]
+}

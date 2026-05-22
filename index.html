@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#303030" />
+    <meta
+      name="description"
+      content="An offline-first typing trainer for solo practice, arcade typing games, and local multiplayer races with importable typing data."
+    />
+    <title>TypeLab Local · 键匠</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css?v=20260522-game-cannon-aim-3" />
+  </head>
+  <body>
+    <div class="focus-grid" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#practice" aria-label="TypeLab Local home">
+        <span class="brand-mark" aria-hidden="true">TL</span>
+        <span>
+          <strong>TypeLab Local</strong>
+          <small>键匠 · Power by gkk</small>
+        </span>
+      </a>
+
+      <nav class="mode-switch" aria-label="Training mode">
+        <button class="mode-tab nav-link is-active" type="button" data-mode-tab="solo">Solo</button>
+        <button class="mode-tab nav-link" type="button" data-mode-tab="race">Race</button>
+        <button class="mode-tab nav-link" type="button" data-mode-tab="game">Game</button>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-button" id="openSettingsButton" type="button" aria-controls="settings" aria-expanded="false">Settings</button>
+      </div>
+    </header>
+
+    <main class="practice-shell" id="practice" data-active-mode="solo" data-race-joined="false">
+      <section class="status-board" aria-label="Session status">
+        <div class="status-row metrics-row">
+          <span class="status-label">Metrics:</span>
+          <span>Speed: <strong><span id="liveWpm">0</span>wpm</strong></span>
+          <span>Accuracy: <strong><span id="liveAccuracy">100</span>%</strong></span>
+          <span>Errors: <strong id="liveErrors">0</strong></span>
+          <span>Focus: <strong id="focusKey">E</strong> <small id="focusHint">new</small></span>
+        </div>
+
+        <div class="status-row keys-row">
+          <span class="status-label">All keys:</span>
+          <div class="letter-grid" id="letterGrid" aria-label="Letter progress"></div>
+        </div>
+
+        <div class="status-row solo-status" data-mode-panel="solo">
+          <span class="status-label">Current key:</span>
+          <span id="unlockedSummary">0 / 26 letters</span>
+          <span class="divider"></span>
+          <span>Best: <strong id="bestWpm">0 wpm</strong></span>
+          <span>Total: <strong id="totalTyped">0 chars</strong></span>
+          <span>Streak: <strong id="streakValue">0 days</strong></span>
+        </div>
+
+        <div class="status-row progress-status" data-mode-panel="solo">
+          <span class="status-label">Progress:</span>
+          <strong id="lessonTitle">Generated drills</strong>
+          <div class="lesson-progress" aria-hidden="true"><span id="lessonProgressBar"></span></div>
+          <span class="lesson-text-count" id="profilePercent">0 / 1 text</span>
+        </div>
+
+        <section class="race-panel" id="race" data-mode-panel="race" aria-label="Multiplayer race">
+          <div class="race-headline">
+            <span class="status-label">Room:</span>
+            <span class="race-status" id="raceConnectionStatus">Solo</span>
+            <span class="race-current-user" id="raceCurrentUser" hidden>Racer</span>
+            <label class="race-text-picker" id="raceLessonPicker" hidden>
+              <span>Lesson</span>
+              <select id="raceLessonSelect" aria-label="Choose race lesson">
+                <option value="">Choose lesson</option>
+              </select>
+            </label>
+            <label class="race-text-picker" id="raceTextPicker" hidden>
+              <span>Texts</span>
+              <button class="race-text-trigger" id="raceTextTrigger" type="button" aria-haspopup="dialog" aria-expanded="false">Choose texts</button>
+            </label>
+            <div class="race-actions" id="raceActions" hidden>
+              <button class="ghost-button" type="button" id="startRaceButton" hidden disabled>Start</button>
+              <button class="danger-button" type="button" id="disbandRaceButton" hidden>Disband</button>
+              <button class="ghost-button" type="button" id="leaveRaceButton" hidden>Exit</button>
+            </div>
+          </div>
+          <form class="race-form" id="raceForm">
+            <label data-race-setup>
+              Name
+              <input id="playerName" name="playerName" maxlength="28" placeholder="Racer" />
+            </label>
+            <label data-race-setup>
+              Room
+              <input id="roomCode" name="roomCode" maxlength="12" placeholder="KBR01" />
+            </label>
+            <button class="solid-button" type="button" id="joinRaceButton">Join</button>
+          </form>
+          <div class="race-leaderboard-tools" id="raceLeaderboardTools" hidden>
+            <span id="raceLeaderboardSummary">Ranking</span>
+          </div>
+          <ol class="race-leaderboard" id="raceLeaderboard" aria-live="polite"></ol>
+        </section>
+      </section>
+
+      <section class="game-panel" id="game" data-mode-panel="game" aria-label="Typing game">
+        <div class="game-hud">
+          <div class="game-mode-card" aria-label="Game mode">
+            <span>Mode</span>
+            <div class="game-mode-toggle">
+              <button class="game-mode-button" id="gameClassicModeButton" type="button" aria-pressed="true">Classic</button>
+              <button class="game-mode-button" id="gameKidModeButton" type="button" aria-pressed="false">Kid</button>
+            </div>
+            <small id="gameModeHint">Lesson words</small>
+          </div>
+          <div class="game-stat"><span>Score</span><strong id="gameScore">0</strong></div>
+          <div class="game-stat"><span>Level</span><strong id="gameLevel">1</strong></div>
+          <div class="game-stat"><span>Lives</span><strong id="gameLives">3</strong></div>
+          <div class="game-stat"><span>Combo</span><strong id="gameCombo">0</strong></div>
+          <div class="game-actions">
+            <button class="solid-button" id="gameStartButton" type="button">Start</button>
+            <button class="ghost-button" id="gameResetButton" type="button">Reset</button>
+          </div>
+        </div>
+        <div class="game-arena" id="gameArena" tabindex="0" role="application" aria-label="Type falling words before they reach the cannon">
+          <div class="game-stars" aria-hidden="true"></div>
+          <div class="game-targets" id="gameTargets" aria-hidden="true"></div>
+          <div class="game-effects" id="gameEffects" aria-hidden="true"></div>
+          <div class="game-ship" aria-hidden="true"></div>
+          <div class="game-typed" id="gameTyped">Type a falling word</div>
+          <div class="game-message" id="gameMessage">Press Start, then type the words before they reach the bottom.</div>
+        </div>
+      </section>
+
+      <section class="typing-area" aria-label="Typing lesson">
+        <button class="typing-area-drag-handle" id="typingAreaDragHandle" type="button" aria-label="Move typing area" title="Drag typing area. Double-click to reset position.">
+          <svg class="drag-move-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 3v18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" />
+          </svg>
+        </button>
+        <div class="lesson-translate" id="lessonTranslate" aria-live="polite" hidden></div>
+        <div class="typing-stage" id="typingStage" role="textbox" aria-label="Typing practice text" tabindex="0">
+          <div class="lesson-copy" id="lessonCopy"></div>
+          <textarea
+            id="typingInput"
+            aria-label="Type the lesson text here"
+            autocapitalize="off"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+          ></textarea>
+        </div>
+      </section>
+
+      <section class="keyboard-panel" aria-label="Keyboard heatmap">
+        <div class="keyboard-toolbar" id="keyboardToolbar" title="Drag keyboard panel">
+          <span class="keyboard-drag-handle">
+            <svg class="drag-move-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3v18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12h18M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3" />
+            </svg>
+            <span>Keyboard heatmap</span>
+          </span>
+          <div class="keyboard-actions">
+            <button class="ghost-button small" id="soundToggle" type="button" aria-pressed="false">Sound off</button>
+            <button class="ghost-button small" id="keyboardHideButton" type="button">Hide</button>
+          </div>
+        </div>
+        <div class="keyboard" id="keyboard"></div>
+      </section>
+      <button class="keyboard-show-button" id="keyboardShowButton" type="button" hidden>Keyboard</button>
+    </main>
+
+    <div class="race-start-overlay" id="raceStartOverlay" aria-hidden="true" hidden>
+      <div class="race-start-card">
+        <p class="eyebrow">Race starts in</p>
+        <strong id="raceStartNumber">3</strong>
+        <span id="raceStartLabel">Locked</span>
+      </div>
+    </div>
+
+    <div class="race-text-popover" id="raceTextPopover" role="dialog" aria-label="Choose race texts" hidden>
+      <div class="race-text-popover-card">
+        <div class="race-text-popover-head">
+          <strong>Choose texts</strong>
+          <button class="ghost-button small" id="raceTextCloseButton" type="button">Close</button>
+        </div>
+        <div class="race-text-options" id="raceTextOptions"></div>
+      </div>
+    </div>
+
+    <div class="settings-scrim" id="settingsBackdrop" hidden></div>
+    <aside class="settings-drawer" id="settings" aria-label="Settings and data import" aria-hidden="true">
+      <button class="close-button settings-close-button" type="button" id="closeSettingsButton" aria-label="Close settings">&times;</button>
+      <section class="settings-section">
+        <div class="panel-heading">
+          <div>
+            <strong>Text, CSV, or JSON lessons</strong>
+          </div>
+        </div>
+        <form class="import-form" id="importForm">
+          <label>
+            <textarea id="importText" rows="7" placeholder="Paste paragraphs here as a new lesson. Each line become a peice of lesson."></textarea>
+          </label>
+          <label>
+            Or choose file
+            <input id="importFile" type="file" accept=".txt,.csv,.json,text/plain,application/json,text/csv" />
+          </label>
+          <button class="solid-button wide" type="button" id="importDataButton">Import to server</button>
+          <p class="muted" id="importStatus">Run the Node server to enable shared race data.</p>
+        </form>
+      </section>
+
+      <section class="settings-section">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Lesson settings</p>
+            <strong>Solo practice controls</strong>
+          </div>
+        </div>
+        <form class="settings-form" id="settingsForm">
+          <label>
+            Lesson
+            <select id="soloLessonSelect" name="soloLesson">
+              <option value="__generated__">Generated drills</option>
+            </select>
+          </label>
+          <label>
+            Text order
+            <select id="soloOrderSelect" name="soloOrder">
+              <option value="sequential">Sequential</option>
+              <option value="random">Shuffle on refresh</option>
+            </select>
+          </label>
+          <label>
+            Word repeats
+            <span class="font-size-stepper">
+              <button class="ghost-button small" type="button" id="decreaseRandomWordRepeat" aria-label="Decrease random word repeats">-</button>
+              <output id="randomWordRepeatValue" for="randomWordRepeat">1x</output>
+              <button class="ghost-button small" type="button" id="increaseRandomWordRepeat" aria-label="Increase random word repeats">+</button>
+              <input id="randomWordRepeat" name="randomWordRepeat" type="hidden" value="1" />
+            </span>
+          </label>
+          <label>
+            Drill style
+            <select id="drillStyle" name="drillStyle">
+              <option value="adaptive">Adaptive weak-letter mix</option>
+              <option value="balanced">Balanced alphabet mix</option>
+              <option value="focus">Heavy focus-key drill</option>
+            </select>
+          </label>
+          <label>
+            Word size
+            <span class="font-size-stepper">
+              <button class="ghost-button small" type="button" id="decreaseWordFontSize" aria-label="Decrease word size">-</button>
+              <output id="wordFontSizeValue" for="wordFontSize">44px</output>
+              <button class="ghost-button small" type="button" id="increaseWordFontSize" aria-label="Increase word size">+</button>
+              <input id="wordFontSize" name="wordFontSize" type="hidden" value="44" />
+            </span>
+          </label>
+          <div class="settings-actions">
+            <button class="solid-button" type="button" id="saveSettingsButton">Apply settings</button>
+            <button class="danger-button" type="button" id="resetButton">Reset progress</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="settings-section" id="progress" aria-label="Progress dashboard">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Progress</p>
+            <strong>Speed history and weak spots</strong>
+          </div>
+          <span class="muted" id="lessonCountLabel">0 lessons</span>
+        </div>
+        <canvas id="historyChart" width="560" height="260" aria-label="Words per minute history chart"></canvas>
+        <div class="weak-list" id="weakList"></div>
+      </section>
+    </aside>
+
+    <dialog class="result-dialog" id="resultDialog" aria-labelledby="resultTitle">
+      <div class="result-card">
+        <button class="close-button" type="button" id="closeResultButton" aria-label="Close result">&times;</button>
+        <p class="eyebrow">Lesson complete</p>
+        <h2 id="resultTitle">Nice run.</h2>
+        <div class="result-grid">
+          <div><span id="resultWpm">0</span><small>wpm</small></div>
+          <div><span id="resultAccuracy">0%</span><small>accuracy</small></div>
+          <div><span id="resultErrors">0</span><small>errors</small></div>
+        </div>
+        <p id="unlockMessage" class="muted"></p>
+        <button class="solid-button wide" type="button" id="continueButton">Continue training</button>
+      </div>
+    </dialog>
+
+    <script src="app.js?v=20260522-game-cannon-aim-3" defer></script>
+  </body>
+</html>
